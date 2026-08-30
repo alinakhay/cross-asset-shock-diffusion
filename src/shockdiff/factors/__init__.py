@@ -1,0 +1,1 @@
+"""Rolling common-factor models."""

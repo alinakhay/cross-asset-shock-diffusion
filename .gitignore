@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.DS_Store
+.env
+credentials*
+data/raw/
+data/cache/
+data/processed/
+reports/
+.ipynb_checkpoints/

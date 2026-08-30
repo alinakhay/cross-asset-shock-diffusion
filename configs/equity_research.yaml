@@ -1,0 +1,5 @@
+extends: default.yaml
+universe:
+  mode: equities
+  csv: configs/universe_equities.csv
+  point_in_time: false

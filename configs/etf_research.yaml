@@ -1,0 +1,7 @@
+# Public-data run; values are prespecified research defaults, not holdout-tuned.
+extends: default.yaml
+data:
+  start: "2010-01-01"
+  end: null
+validation:
+  development_mode: false

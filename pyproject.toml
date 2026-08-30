@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cross-asset-shock-diffusion"
+version = "0.1.0"
+description = "Leakage-aware research platform for cross-asset information diffusion"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = {text = "MIT"}
+dependencies = [
+  "numpy>=1.26", "pandas>=2.2", "scipy>=1.12", "scikit-learn>=1.4",
+  "statsmodels>=0.14", "matplotlib>=3.8", "seaborn>=0.13", "pyarrow>=15",
+  "PyYAML>=6", "typer>=0.12", "yfinance>=0.2.40", "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+opt = ["cvxpy>=1.4"]
+fred = ["fredapi>=0.5"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5", "mypy>=1.10", "pre-commit>=3.7", "pandas-stubs>=2.2", "types-PyYAML>=6"]
+
+[project.scripts]
+shockdiff = "shockdiff.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shockdiff"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B008"]  # Typer's documented declarative option pattern.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["shockdiff"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = [
+  "shockdiff.backtest.costs",
+  "shockdiff.cli",
+  "shockdiff.factors.residuals",
+  "shockdiff.features.rolling",
+  "shockdiff.pipeline",
+  "shockdiff.portfolio.simple",
+  "shockdiff.reporting.plots",
+  "shockdiff.validation.bootstrap",
+  "shockdiff.validation.purging",
+  "shockdiff.validation.statistics",
+]
+ignore_errors = true

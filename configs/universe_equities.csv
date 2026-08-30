@@ -1,0 +1,6 @@
+ticker,sector,sector_etf,enabled
+AAPL,Technology,XLK,true
+MSFT,Technology,XLK,true
+JPM,Financials,XLF,true
+XOM,Energy,XLE,true
+JNJ,Health Care,XLV,true

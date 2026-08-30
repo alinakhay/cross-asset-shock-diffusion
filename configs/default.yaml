@@ -1,0 +1,55 @@
+project:
+  name: cross-asset-shock-diffusion
+  seed: 42
+  output_dir: reports
+data:
+  provider: yahoo
+  cache_dir: data/cache
+  start: "2010-01-01"
+  end: null
+  auto_adjust: true
+universe:
+  mode: etf
+  tickers: [SPY, QQQ, IWM, XLK, XLF, XLE, XLI, XLV, XLY, XLP, XLU, XLB, XLRE, SHY, IEF, TLT, HYG, LQD, GLD, SLV, USO, UUP, EFA, EEM]
+  factor_tickers: [SPY, QQQ, IWM, IEF, HYG, UUP, GLD, USO]
+features:
+  z_lookback: 126
+  volume_lookback: 20
+  min_history: 40
+factor_model:
+  method: ridge
+  window: 126
+  min_periods: 60
+  ridge_alpha: 0.001
+signal:
+  model: shockdiff.signals.baseline:BaselineAlphaModel
+  quantiles: 5
+  coherence_market: SPY
+  coherence_volatility_lookback: 63
+  coherence_normalization_lookback: 126
+  coherence_min_history: 40
+  coherence_component_clip: 5.0
+validation:
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  target_horizon: 1
+  embargo: 1
+  development_mode: true
+portfolio:
+  constructor: simple
+  sizing: signal
+  gross_target: 1.0
+  max_position: 0.15
+  long_quantile: 0.8
+  short_quantile: 0.2
+  rebalance_every: 1
+costs:
+  cost_bps: 5.0
+  scenarios_bps: [0, 2, 5, 10, 20, 50]
+  impact_coefficient: 0.0
+risk:
+  max_gross: 1.0
+  max_abs_net: 0.02
+  annualization: 252
+reporting:
+  figure_format: png
