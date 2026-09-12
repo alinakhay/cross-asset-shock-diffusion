@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or its research methodology, please cite the associated working paper."
+title: "Cross-Asset Shock Diffusion"
+type: software
+authors:
+  - family-names: Khaybullina
+    given-names: Alina
+    orcid: "https://orcid.org/0009-0007-2586-842X"
+version: 1.0.0
+date-released: 2026-09-12
+license: MIT
+repository-code: "https://github.com/alinakhay/cross-asset-shock-diffusion"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Khaybullina
+      given-names: Alina
+      orcid: "https://orcid.org/0009-0007-2586-842X"
+  title: "Cross-Asset Shock Diffusion: A Reproducible Test of Residual Underreaction, Shock Coherence, and Trading Economics"
+  doi: "10.5281/zenodo.22177740"
+  year: 2026
+  publisher: Zenodo

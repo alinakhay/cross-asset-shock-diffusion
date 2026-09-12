@@ -2,9 +2,26 @@
 
 **A regime-aware framework for measuring information propagation, residual underreaction, and reversal across financial markets.**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22177740.svg)](https://doi.org/10.5281/zenodo.22177740)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--2586--842X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-2586-842X)
+[![CI](https://github.com/alinakhay/cross-asset-shock-diffusion/actions/workflows/ci.yml/badge.svg)](https://github.com/alinakhay/cross-asset-shock-diffusion/actions/workflows/ci.yml)
+
 The research question is simple but demanding: do related securities absorb common market, sector, and cross-asset shocks at different speeds, and does the shortfall between a model-implied response and an observed response predict subsequent market-neutral returns? This repository tests that mechanism with leakage-safe rolling factor models, a transparent Shock Coherence filter, chronological validation, next-open execution, costs, risk controls, and reproducible reports.
 
 > Result discipline: committed code and deterministic synthetic fixtures demonstrate mechanics, not alpha. The disclosed ETF model is a falsification baseline and should not be interpreted as a profitable strategy.
+
+## Results at a glance
+
+| Test | Reported result | Interpretation |
+| --- | --- | --- |
+| Combined public baseline | Rank IC **−0.00592**; approximately flat before costs | No useful cross-sectional forecasting signal |
+| Transaction-cost scenarios | Performance becomes materially negative after costs | The disclosed signal is not economically viable |
+| Within-date randomized signal | Empirical two-sided **p = 0.299** | The observed result is not unusual relative to randomized ranks |
+| Standalone Absorption Gap | No robust predictive evidence | Residual gaps may reflect noise or reversal rather than diffusion |
+| Shock-Coherence conditioning | No robust improvement | Market-state filtering does not rescue the public baseline |
+| Machine-learning extensions | No robust out-of-sample improvement | Additional model complexity does not establish public alpha |
+
+The table summarises the corrected public specification over 24 ETFs from 4 January 2010 through 28 August 2026. The complete methodology, diagnostics, and limitations are archived in the [Zenodo working paper](https://doi.org/10.5281/zenodo.22177740). Citation metadata is available in [`CITATION.cff`](CITATION.cff), and the author record is linked through [ORCID](https://orcid.org/0009-0007-2586-842X).
 
 ## Research architecture
 
